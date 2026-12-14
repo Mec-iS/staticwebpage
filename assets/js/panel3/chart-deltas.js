@@ -5,7 +5,7 @@
  *   2. Δ Semantic Recall vs Cosine
  *   3. Δ Tolerant Recall vs Cosine
  */
-const DELTAS_BASE = 'https://raw.githubusercontent.com/tuned-org-uk/pyarrowspace/main/neurips/CVE/output/v2/';
+const DELTAS_BASE = '/assets/data/cve/';
 const DELTA_COLORS = { Hybrid: '#ff7f0e', Taumode: '#2ca02c' };
 
 async function fetchCSVDeltas(url) {

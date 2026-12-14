@@ -6,7 +6,7 @@
  *   3. Mean Tail Decay vs HEAD_K
  * Fetches: cve_headk_sweep.csv
  */
-const HEADK_BASE = 'https://raw.githubusercontent.com/tuned-org-uk/pyarrowspace/main/neurips/CVE/output/v2/';
+const HEADK_BASE = '/assets/data/cve/';
 const HEADK_COLORS = { Cosine: '#1f77b4', Hybrid: '#ff7f0e', Taumode: '#2ca02c' };
 
 async function fetchCSVHeadK(url) {

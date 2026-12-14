@@ -1,35 +1,15 @@
-<nav class="site-nav" aria-label="Main navigation">
-  <button class="nav-toggle-btn" id="nav-toggle-btn" aria-expanded="false" aria-controls="nav-list" aria-label="Toggle navigation menu">
-    <span></span><span></span><span></span>
-  </button>
-
+<a class="signature" href="/" aria-label="tuned.org.uk, home">
+  <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+    {% for i in (0..9) %}<ellipse cx="20" cy="20" rx="18" ry="7" transform="rotate({{ i | times: 18 }} 20 20)" stroke="currentColor" fill="none"/>{% endfor %}
+  </svg>tuned.org.uk
+</a>
+<nav class="site-nav" aria-label="Main">
+  <button class="nav-toggle-btn" id="nav-toggle-btn" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span><span></span><span></span></button>
   <ul class="nav-list" id="nav-list">
-    <li class="nav-item{% if page.url == '/' %} active{% endif %}">
-      <a href="{{ '/' | relative_url }}">Home</a>
-    </li>
-
-    <li class="nav-item nav-research">
-      <a href="https://tuned-org-uk.github.io/" target="_blank" rel="noopener">Research</a>
-    </li>
-
-    <li class="nav-item{% if page.url contains 'graph-wiring' %} active{% endif %}">
-      <a href="/graph-wiring#panel-1">Graph Wiring</a>
-    </li>
-
-    <li class="nav-item{% if page.url contains 'book' %} active{% endif %}">
-      <a href="/book">Book</a>
-    </li>
-
-    <li class="nav-item{% if page.url contains '/blog' %} active{% endif %}">
-      <a href="/blog/">DevLog</a>
-    </li>
-
-    <li class="nav-item{% if page.url contains 'support' %} active{% endif %}">
-      <a href="/support">Support</a>
-    </li>
-
-    <li class="nav-item{% if page.url contains 'contact' %} active{% endif %}">
-      <a href="/contact">About</a>
-    </li>
+    {% assign links = 'Research:/research/|Open source:/software/|Software factory:/workflows/|Evidence:/evidence/|Writing:/blog/|About:/contact.html' | split: '|' %}
+    {% for item in links %}
+      {% assign link = item | split: ':' %}
+      <li><a href="{{ link[1] }}"{% if page.url == link[1] %} aria-current="page"{% endif %}>{{ link[0] }}</a></li>
+    {% endfor %}
   </ul>
 </nav>

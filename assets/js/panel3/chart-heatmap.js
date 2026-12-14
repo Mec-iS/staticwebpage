@@ -3,7 +3,7 @@
  * D3 heatmap: rows=metrics, cols=queries
  * Cell colour = winner method colour; letter annotation C/H/T
  */
-const HM_BASE = 'https://raw.githubusercontent.com/tuned-org-uk/pyarrowspace/main/neurips/CVE/output/v2/';
+const HM_BASE = '/assets/data/cve/';
 const HM_COLORS = { Cosine: '#1f77b4', Hybrid: '#ff7f0e', Taumode: '#2ca02c' };
 const METRIC_NAMES = ['T/H Ratio', 'Tail CV', 'Tail Decay', 'Semantic Recall', 'Tolerant Recall'];
 const HIGHER_BETTER = new Set(['T/H Ratio', 'Semantic Recall', 'Tolerant Recall']);

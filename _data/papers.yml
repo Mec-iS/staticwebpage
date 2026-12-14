@@ -1,0 +1,36 @@
+- title: "Graph Wiring: Eigenstructures for Vector Datasets and LLM Operations"
+  doi: 10.36227/techrxiv.177220780.02840438/v1
+  topic: Representation
+- title: "Graph Wiring: Accessing More Information via Feature-Space"
+  doi: 10.5281/zenodo.23686688
+  topic: Representation
+- title: Building Latent Spaces out of Sandwiches
+  doi: 10.5281/zenodo.22960027
+  topic: Representation
+- title: Cosine Is Not Semantics
+  doi: 10.5281/zenodo.23311459
+  topic: Interpretation
+- title: "The ArrowSpace Algorithm: From Graph Wiring to τ-Mode Spectral Search"
+  doi: 10.5281/zenodo.21679021
+  topic: Retrieval
+- title: "ArrowSpace: Spectral Search for Embeddings"
+  doi: 10.21105/joss.09002
+  topic: Retrieval
+  type: Journal of Open Source Software
+- title: From Embedding Geometry to Spectral Search
+  url: https://arxiv.org/abs/2606.21535
+  topic: Retrieval
+  type: Preprint with Ilias Azizi
+- title: Epiplexity and Graph Wiring
+  doi: 10.22541/au.177430060.02394540/v1
+  topic: Information theory
+- title: Vibrational Deduction Transformer
+  doi: 10.5281/zenodo.20816835
+  topic: Generation
+- title: "ALD-SC: A Spectral Latent Diffusion Model"
+  doi: 10.5281/zenodo.24462762
+  topic: Generation
+- title: Spectral Composition
+  doi: 10.5281/zenodo.21948368
+  topic: Generation
+  type: Proposal

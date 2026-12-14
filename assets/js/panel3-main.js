@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var N3_BASE = 'https://raw.githubusercontent.com/tuned-org-uk/pyarrowspace/1ca2c9b94228e11136b9ed282e4c30b206b683b9/neurips/CVE/output/v2/';
+  var N3_BASE = '/assets/data/cve/';
 
   var N3_CSVS = [
     { file: 'cve_summary.csv',                label: 'Summary metrics',          type: 'bar'  },

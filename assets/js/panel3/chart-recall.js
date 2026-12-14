@@ -5,7 +5,7 @@
  *   Col 1: Scatter Traditional vs Semantic Recall, coloured by #SemanticNeighbors, + y=x diagonal
  *   Col 2: Histogram Tolerant − Traditional uplift + red line at 0, orange line at mean
  */
-const RECALL_BASE = 'https://raw.githubusercontent.com/tuned-org-uk/pyarrowspace/main/neurips/CVE/output/v2/';
+const RECALL_BASE = '/assets/data/cve/';
 const RECALL_METHOD_COLORS = { traditional: '#4c72b0', semantic: '#55a868', tolerant: '#dd8452' };
 
 async function fetchCSVRecall(url) {

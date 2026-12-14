@@ -1,0 +1,4 @@
+{% assign count = include.limit | default: site.posts.size %}
+{% for post in site.posts limit:count %}
+  <a class="entry" href="{{ post.url }}"><small>{{ post.date | date: "%d %b %Y" }}</small>{{ post.title | escape }} →</a>
+{% endfor %}

@@ -270,11 +270,15 @@ details[open] > .panel-section-header::before {
   color: var(--color-text-muted, #7a7974);
 }
 .charts-stack {
+  overflow-x: auto;
   padding: 0.5rem 1rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
+.n3-wrap details, .n3-wrap .chart-desc { overflow-wrap: anywhere; }
+.n3-wrap canvas { max-width: 100%; }
+.n3-wrap .chart-section { min-width: 0; }
 .chart-section h3 {
   font-size: 0.85rem;
   font-weight: 600;

@@ -6,7 +6,7 @@
  *   3. Tail variability (mean ± std bar)
  *   4. Tail metrics grouped bar (Tail Mean, T/H Ratio, Stability)
  */
-const TAIL_BASE = 'https://raw.githubusercontent.com/tuned-org-uk/pyarrowspace/main/neurips/CVE/output/v2/';
+const TAIL_BASE = '/assets/data/cve/';
 const HEAD_K = 3;
 const TAIL_COLORS = { Cosine: '#1f77b4', Hybrid: '#ff7f0e', Taumode: '#2ca02c' };
 const TAIL_METHODS = ['Cosine', 'Hybrid', 'Taumode'];

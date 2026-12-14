@@ -159,11 +159,11 @@ Algorithmic:
 
 [^16]: https://openreview.net/pdf?id=IVwWgscehR
 
-[^17]: https://papers.neurips.cc/paper/8157-dags-with-no-tears-continuous-optimization-for-structure-learning.pdf
+[^17]: https://arxiv.org/abs/1803.01422
 
 [^18]: https://causaldm.github.io/Causal-Decision-Making/2_Causal_Structure_Learning/Causal%20Discovery.html
 
-[^19]: http://papers.neurips.cc/paper/7877-graph-convolutional-policy-network-for-goal-directed-molecular-graph-generation.pdf
+[^19]: https://arxiv.org/abs/1806.02473
 
 [^20]: https://dl.acm.org/doi/10.5555/3327345.3327537
 
@@ -181,7 +181,7 @@ Algorithmic:
 
 [^27]: https://arxiv.org/pdf/1806.02473.pdf
 
-[^28]: https://proceedings.neurips.cc/paper_files/paper/2024/file/91813e5ddd9658b99be4c532e274b49c-Paper-Conference.pdf
+[^28]: https://openreview.net/search?term=Discrete-state%20Continuous-time%20Diffusion%20for%20Graph%20Generation
 
 [^29]: https://www.semanticscholar.org/paper/Graph-Convolutional-Policy-Network-for-Molecular-You-Liu/d9f836a2062864e4808e12224e2286a353498202
 

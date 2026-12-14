@@ -4,7 +4,7 @@
  * One Chart.js instance per query (3 bars per rank: Cosine/Hybrid/Taumode).
  * Requires: Chart.js 4, chartjs-plugin-annotation 3
  */
-const TOP25_BASE = 'https://raw.githubusercontent.com/tuned-org-uk/pyarrowspace/main/neurips/CVE/output/v2/';
+const TOP25_BASE = '/assets/data/cve/';
 const COLORS = { Cosine: '#1f77b4', Hybrid: '#ff7f0e', Taumode: '#2ca02c' };
 const METHODS = ['Cosine', 'Hybrid', 'Taumode'];
 

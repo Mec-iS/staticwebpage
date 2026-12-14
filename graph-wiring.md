@@ -6,16 +6,17 @@ layout: timeline
 <link rel="stylesheet" href="assets/css/dashboard.css">
 <link rel="stylesheet" href="assets/css/panel1-timeline.css">
 <link rel="stylesheet" href="assets/css/panel2-figures.css">
-<link rel="stylesheet" href="assets/css/panel3-neurips.css">
+<link rel="stylesheet" href="assets/css/panel3-retrieval.css">
 
 <!-- ══════════════════════════════════════════════
      PANEL NAV
      ══════════════════════════════════════════════ -->
+<h1>Graph wiring</h1>
 <nav class="dash-nav" role="tablist" aria-label="Dashboard panels">
-  <button class="dash-nav-btn active" role="tab" aria-selected="true"  aria-controls="panel-1" data-panel="1">📅 Timeline</button>
-  <button class="dash-nav-btn"        role="tab" aria-selected="false" aria-controls="panel-2" data-panel="2">📊 Blog Figures</button>
-  <button class="dash-nav-btn"        role="tab" aria-selected="false" aria-controls="panel-3" data-panel="3">⭐ NeurIPS 2026</button>
-  <button class="dash-nav-btn"        role="tab" aria-selected="false" aria-controls="panel-4" data-panel="4">❤️ Sponsor</button>
+  <button id="panel-1-tab" class="dash-nav-btn active" role="tab" aria-selected="true" aria-controls="panel-1" data-panel="1">Timeline</button>
+  <button id="panel-2-tab" class="dash-nav-btn" role="tab" aria-selected="false" aria-controls="panel-2" data-panel="2">Figures</button>
+  <button id="panel-3-tab" class="dash-nav-btn" role="tab" aria-selected="false" aria-controls="panel-3" data-panel="3">Benchmarks</button>
+  <button id="panel-4-tab" class="dash-nav-btn" role="tab" aria-selected="false" aria-controls="panel-4" data-panel="4">Sponsor</button>
 </nav>
 
 <!-- ══════════════════════════════════════════════
@@ -568,19 +569,6 @@ layout: timeline
     </div>
   </div>
 
-  <!-- 2026-05-11 NeurIPS submission milestone -->
-  <div class="timeline-item" data-type="milestone">
-    <div class="timeline-item__marker">
-      <div class="timeline-dot"></div>
-      <div class="timeline-line"></div>
-    </div>
-    <div class="timeline-item__content">
-      <span class="tl-badge milestone">Milestone</span>
-      <div class="timeline-item__date" data-date="2026-05-11">May 11, 2026</div>
-      <h2 class="timeline-item__title">🏆 Submitted to NeurIPS 2026</h2>
-    </div>
-  </div>
-
   <!-- 2026-06-02 Post 019 -->
   <div class="timeline-item" data-type="blog">
     <div class="timeline-item__marker">
@@ -665,11 +653,10 @@ layout: timeline
             <li>A graph over embedding features supplies a positive-semidefinite operator that changes the geometry in which angular agreement is measured.</li>
             <li>The resulting normalized spectral kernel (the spectral blend) compares graph gradients of embedding signals, admits an explicit feature map, and recovers ordinary cosine under the identity operator.</li>
             <li>Characterizes the information discarded by the Laplacian nullspace; describes a regularized extension and a non-negative spectral-filter family.</li>
-            <li>The operator is estimated from the corpus and then fixed — no end-to-end optimization; realized in <code>eugenio</code> through an explicit cut-invariant feature map.</li>
+            <li>The operator is estimated from the corpus and then fixed — no end-to-end optimization.</li>
           </ul>
           <p class="timeline-item__links">
             <strong>Code:</strong>
-            <a href="https://github.com/Genefold/eugenio" target="_blank" rel="noopener">eugenio (Rust)</a>
           </p>
         </div>
       </div>
@@ -1098,7 +1085,7 @@ layout: timeline
 </div>
 
 <!-- ══════════════════════════════════════════════
-     PANEL 3 — NEURIPS 2026 CVE RESULTS
+     PANEL 3 — CVE RESULTS
      ══════════════════════════════════════════════ -->
 <section id="panel-3" class="dash-panel" role="tabpanel" aria-labelledby="panel-3-tab">
   <div class="n3-wrap">
@@ -1107,10 +1094,9 @@ layout: timeline
     <div class="n3-header">
       <div>
         <h2 class="n3-title">
-          &#11088; NeurIPS 2026 CVE Results
-          <span class="n3-star-badge">&#11088; Special Panel</span>
+          Retrieval benchmarks: CVE
         </h2>
-        <p class="n3-subtitle">Figures and interactive charts from the NeurIPS 2026 submission &middot; CVE benchmark &middot; v2 output</p>
+        <p class="n3-subtitle">ArrowSpace retrieval metrics &middot; CVE benchmark &middot; v2 output</p>
       </div>
       <button class="n3-runinfo-btn" id="n3-runinfo-btn" aria-expanded="false" aria-controls="n3-runinfo-overlay">
         &#8505;&#65039; Run info

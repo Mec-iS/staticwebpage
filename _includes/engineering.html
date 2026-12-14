@@ -1,0 +1,6 @@
+{% for entry in site.data.engineering %}
+  {% if include.featured and forloop.index > 2 and forloop.last == false %}{% continue %}{% endif %}
+  <a class="entry" href="https://www.genefold.ai/engineering/{{ entry[0] }}.html">
+    <small>{{ entry[3] }} · {{ entry[2] }}</small>{{ entry[1] }} ↗
+  </a>
+{% endfor %}
