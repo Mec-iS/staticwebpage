@@ -3,7 +3,7 @@ layout: guide
 permalink: /research/
 section: Research programme
 title: Semiotics for LLMs
-description: A sign gets its meaning from how people use it. In a software repository, “retry” can name a button, a policy or the cause of a duplicate order.
+description: A sign is a pointer between semantic fields, in text embeddings, vector databases and tools. A sign is mimetic to the context and to how people uses it. A software factory multiplies these potential points of mimesis, that is why it is difficult to manage meaning in AI infrastructure.
 ---
 [Agent memory](#memory) · [Selected papers](#papers) · [Formal verification](#verification) · [Research timeline](/graph-wiring.html#panel-1)
 

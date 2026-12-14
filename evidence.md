@@ -5,6 +5,16 @@ section: Evidence
 title: How to check a result
 description: Mathematical proofs, retrieval benchmarks and human judgements answer different questions about a search system.
 ---
+## Main paper
+
+**[From Embedding Geometry to Spectral Search: Energy Dispersion Networks For Vector Retrieval](https://arxiv.org/abs/2606.21535)**
+
+Lorenzo Moriondo and Ilias Azizi · arXiv preprint · Revised 13 July 2026
+
+The authors use ArrowSpace to test whether adding spectral information to geometric similarity makes lower-ranked results more consistent with the top matches.
+
+[Read the PDF](https://arxiv.org/pdf/2606.21535) · [Explore the retrieval benchmarks](/graph-wiring.html#panel-3)
+
 ## Would the same solution work?
 
 The [Unix & Linux Stack Exchange dataset](https://huggingface.co/datasets/genefold-ai/stackexchange-human-annotated) covers 100 queries. A judge decided whether one method could solve both questions in each pair, allowing for incidental differences.
