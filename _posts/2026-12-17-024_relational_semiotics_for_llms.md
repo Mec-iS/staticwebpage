@@ -81,11 +81,11 @@ Take two sentences. In both, a piston moves a rod. In one, the rod turns a shaft
 
 All six embedding models scored *rotation* higher for the first description. Cosine similarity alone did too. But a sentence can mention rotation to deny it. How much of the relationship between motion and rotation survives a change of wording?
 
-[ArrowSpace](/software/#arrowspace) combines cosine similarity with a measure of how much the values in each row vary across the linked features.
+[ArrowSpace](https://pypi.org/project/arrowspace/) combines cosine similarity with a measure of how much the values in each row vary across the linked features.
 
 I compared 120 sentences about twelve families of mechanisms. For each model, I scored every sentence against the same 74 reference words. I then asked which sentences had similar scores across those words. Did different models agree on which sentences resembled each other?
 
-With the original reference words, the mean correlation between the models' similarity patterns rose from **0.663 for cosine to 0.747 for one ArrowSpace setting**. Agreement increased for all fifteen pairs of models.
+With the original reference words, the mean correlation between the models' similarity patterns rose from **0.663 for cosine to 0.747 for one [ArrowSpace](https://pypi.org/project/arrowspace/) setting**. Agreement increased for all fifteen pairs of models.
 
 Then I looked more closely. More than 92% of the sentence pairs came from *different* families. Two models could agree that pistons have little to do with camera storage and still disagree about the shaft.
 
@@ -181,5 +181,5 @@ This enquiry builds on [my previous research into Graph Wiring, spectral search 
   <span>#LLM</span>
   <span>#Interpretability</span>
   <span>#Explainability</span>
-  <span>#ArrowSpace</span>
+  <span><a href="https://pypi.org/project/arrowspace/">#ArrowSpace</a></span>
 </div>
