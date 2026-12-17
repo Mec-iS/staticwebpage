@@ -168,7 +168,7 @@ That is where I think semiotics can contribute to AI. An explanation of the kiln
 
 ## The preprint is coming
 
-I’ll share *Relational Semiotics for Latent Spaces Interpretability* here, together with the Lean proofs, experimental protocols and reproducible notebooks. The proofs cover the mathematical claims. The experiments show where those claims take us with the models I tested, and where the explanation still falls short.
+This enquiry builds on [my previous research into Graph Wiring, spectral search and agent memory](/research/). I started by asking how a system finds relevant evidence. Now I’m asking how that evidence shapes a decision. I’ll share *Relational Semiotics for Latent Spaces Interpretability* here, together with the Lean proofs, experimental protocols and reproducible notebooks.
 
 <div class="cta-card">
   <p class="cta-kicker">Follow the research</p>
