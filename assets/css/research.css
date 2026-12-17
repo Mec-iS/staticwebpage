@@ -58,7 +58,7 @@ main.main-content { padding: 0; }
   color: var(--color-text-muted);
 }
 .label i { display: inline-block; background: currentColor; width: .6rem; height: .6rem; margin-right: .55rem; border-radius: 50%; }
-.opening h1, .guide h1, .band h2, .guide h2 {
+.opening h1, .guide h1, .band h2, .guide h2, .devlog-feature h3 {
   font-family: var(--serif);
   font-weight: 400;
   letter-spacing: -.055em;
@@ -77,6 +77,7 @@ main.main-content { padding: 0; }
   margin: 1rem 0;
 }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.65rem; margin-top: 2rem; font-weight: 500; }
+.actions .more-links { display: flex; flex-wrap: wrap; gap: inherit; }
 .actions a:hover, .band a:not(.entry), .guide a:not(.entry) { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--signal); }
 .actions .solid { background: var(--color-text); color: var(--color-bg); padding: .8rem 1.2rem; border-radius: 3px; }
 .solid span { margin-left: 1rem; }
@@ -104,6 +105,12 @@ a.entry { display: block; font-size: 1.3rem; line-height: 1.35; padding: 1.2rem 
 .entry small { display: block; margin-bottom: .35rem; }
 .band .entry:first-child { padding-top: .5rem; }
 .band .entry:last-of-type, .band .entry + a:not(.entry) { margin-top: 1rem; display: block; }
+.devlog-feature small, .devlog-feature span { color: var(--signal); }
+.devlog-feature h3 { font-size: clamp(1.875rem, 3.5vw, 2.75rem); text-wrap: balance; margin-top: .75rem; }
+.devlog-feature p { margin: 1rem 0; }
+.devlog-feature span { font-size: 1rem; font-weight: 500; }
+.devlog-feature:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .25em; }
+.devlog-feature:focus-visible { outline: 2px solid var(--signal); outline-offset: .25rem; }
 @media (max-width: 1050px) {
   .site-nav { position: static; }
   .site-nav .nav-toggle-btn { display: flex; }
