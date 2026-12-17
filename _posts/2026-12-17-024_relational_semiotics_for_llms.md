@@ -14,7 +14,7 @@ excerpt: "I changed one word in a rule for a kiln. Qwen4 kept both of its choice
 
 <p class="lede">I changed one word in a rule for a kiln. Suddenly, two easy questions had no answer. Qwen4 answered both.</p>
 
-A kiln is an oven used to fire ceramics. For this experiment, I invented two operating modes called *amber* and *blue*. Neither is a standard kiln setting. A rule that applies in one mode may not apply in the other.
+A kiln is an oven used to fire ceramics. For this experiment, I invented two operating modes called *amber* and *blue*. Neither is a standard kiln setting. A rule that applies in one mode may not apply in the other. Imagine that we can assign a numerical score to the quality of the glaze, the glass-like coating that forms on the ceramic surface during firing. We call this fictional measurement the glaze score. The higher the score, the better the finish.
 
 The kiln runs in **amber mode** for both trials. In trial A, the dial is set to seven. In trial B, it is set to six. Here is the rule I gave Qwen4:
 
