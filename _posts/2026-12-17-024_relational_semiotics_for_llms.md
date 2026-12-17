@@ -14,7 +14,9 @@ excerpt: "I changed one word in a rule for a kiln. Qwen4 kept both of its choice
 
 <p class="lede">I changed one word in a rule for a kiln. Suddenly, two easy questions had no answer. Qwen4 answered both.</p>
 
-The kiln runs in **amber** mode. In trial A, the dial is set to seven. In trial B, it is set to six. Here is the rule, in plain English:
+A kiln is an oven used to fire ceramics. For this experiment, I invented two operating modes called *amber* and *blue*. Neither is a standard kiln setting. A rule that applies in one mode may not apply in the other.
+
+The kiln runs in **amber mode** for both trials. In trial A, the dial is set to seven. In trial B, it is set to six. Here is the rule I gave Qwen4:
 
 > In amber mode, the glaze score rises as the dial setting increases.
 
