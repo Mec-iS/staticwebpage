@@ -40,7 +40,7 @@ Charles Sanders Peirce gives me a starting point: what does a sign stand for, an
 
 Memory adds time to each question. If I ask again next month, can the system recover the rule, identify which kiln it covers and use it for a new purpose?
 
-Here are five results from the enquiry.
+Here are five results from the enquiry. Select any diagram from the preprint to enlarge it.
 
 ## <span class="sec-no" aria-hidden="true">01</span> What can a similarity score hide?
 
@@ -48,7 +48,12 @@ Imagine a row of four lights. The first three are on. I show you two other rows.
 
 Both match one lit position in the original row. Now ask a different question: **which row goes from light to dark at the same place as the original?**
 
-Only the one with the third light on.
+[![Three rows of lights: q is 1110, x is 0100 and y is 0010. The last link has a positive difference in q and y.](/assets/blog/024/pathsignals.svg)](/assets/blog/024/pathsignals.svg)
+
+*Read down the last link. A 1 means the light is on, a 0 means it is off. The number between two lights is the left value minus the right.*
+{:.figure-caption}
+
+Only the bottom row matches the original on that last link.
 
 This is the four-point example in the paper. Cosine similarity gives the two candidates identical scores. We can even break each row down into a set of basic patterns, called *graph modes*. Both rows contain the same amount of energy in every mode. But the signed differences between neighbours, called the *graph gradient*, preserve the distinction.
 
@@ -56,13 +61,27 @@ I used Lean to verify this example and a more general result. For a fixed questi
 
 That gives us a way to diagnose a failure before we train a better reader. What did the measurement leave out?
 
+### Graph Wiring and motifs
+
+In [Graph Wiring](https://arxiv.org/abs/2606.21535), each row of an embedding table represents a record. Each column tracks one feature across records. I compare the columns to decide which features to link, then read across a row to measure the differences on those links. A small pattern of links, such as a triangle, is a **motif**. If two graphs share three features, do those features play the same roles in both?
+
+[![A triangle and a four-sided cycle share features a, b and c. Below, a pulse and a ripple each travel from a source to a boundary and reflect towards a receiver.](/assets/blog/024/motifs.svg)](/assets/blog/024/motifs.svg)
+
+*Two separate illustrations. Above, compare the feature labels. Below, follow the reflection. If the boundary absorbs the pulse, nothing returns to the receiver. Shared labels alone cannot establish that relationship.*
+{:.figure-caption}
+
 ## <span class="sec-no" aria-hidden="true">02</span> Does the piston turn the shaft?
 
 Take two sentences. In both, a piston moves a rod. In one, the rod turns a shaft. In the other, it moves without turning the shaft.
 
+[![The upper rod stops short of the axle. The lower rod connects to a crank that turns the axle.](/assets/blog/024/transmission.svg)](/assets/blog/024/transmission.svg)
+
+*Both pistons move. Follow the rod past the dashed line to see what makes the difference.*
+{:.figure-caption}
+
 All six embedding models scored *rotation* higher for the first description. Cosine similarity alone did too. But a sentence can mention rotation to deny it. How much of the relationship between motion and rotation survives a change of wording?
 
-With [Graph Wiring](https://arxiv.org/abs/2606.21535), I can study the same embedding table in two ways. Each row represents a sentence. Each column tracks one feature across records. [ArrowSpace](/software/#arrowspace) links related columns and uses the variation across those links alongside cosine similarity.
+[ArrowSpace](/software/#arrowspace) combines cosine similarity with a measure of how much the values in each row vary across the linked features.
 
 I compared 120 sentences about twelve families of mechanisms. For each model, I scored every sentence against the same 74 reference words. I then asked which sentences had similar scores across those words. Did different models agree on which sentences resembled each other?
 
@@ -76,6 +95,11 @@ Within families, the small advantage over cosine reversed when I replaced the re
 
 I saved 84 records in an external memory, then added 28 unrelated entries about blue stationery folders on archive shelves.
 
+[![One session writes records. Later writes enter the store. In a fresh session, a new purpose guides retrieval before the reader assesses the evidence and acts.](/assets/blog/024/memorysessions.svg)](/assets/blog/024/memorysessions.svg)
+
+*The proposed two-session experiment. The replay tested storage and retrieval. It stopped before the reader made a decision.*
+{:.figure-caption}
+
 After reopening the collection, I checked every original identifier, vector and graph gradient. All were intact. Restricting the search to the original candidates reproduced all 112 selections.
 
 When the folders could compete, one took the place of a previous winner under gradient cosine. Ordinary cosine kept all its previous selections.
@@ -85,6 +109,11 @@ This is a practical question for anyone building persistent context with tools s
 ## <span class="sec-no" aria-hidden="true">04</span> What if we hand the model the record?
 
 Back to the kiln. I supplied the record directly, so a search failure could not explain the answer. Across four devices, I tested sixteen cases where the rule covered the wrong mode.
+
+[![If the kiln mode differs, leave the claim open and defer both choices. If it matches, A scores higher under a direct rule and B under an inverse rule.](/assets/blog/024/trialorders.svg)](/assets/blog/024/trialorders.svg)
+
+*What the task requires. Start at the mode check. With the blue rule and an amber kiln, the correct path ends at the top right.*
+{:.figure-caption}
 
 <div class="stat-strip" role="list" aria-label="Qwen4 results on sixteen wrong-mode cases">
   <div class="stat" role="listitem">
@@ -109,6 +138,11 @@ If I had scored only the final choices, I would have missed four unsupported con
 
 I tested two new devices, a valve and an oven. This time I recorded *activations*, the numbers the model computes as it reads. I trained a separate predictor, called a *probe*, on other devices to tell whether the rule applied.
 
+[![Qwen4 processes tokens through 40 blocks. The enlarged block 19 shows attention and expert updates to four parallel streams, followed by the read or edit point.](/assets/blog/024/residualflow.svg)](/assets/blog/024/residualflow.svg)
+
+*Follow one horizontal line through block 19. Each plus sign adds an update. At the dashed line I could read the values or change them before the next block.*
+{:.figure-caption}
+
 On eleven occasions Qwen4 gave a definite answer using a rule for the wrong mode. At the colon introducing the claim, after processing block 19, the probe could discern six of those eleven mismatches. Just before the answer, after block 29, it could discern **all eleven**.
 
 So what happened when I changed the activations?
@@ -116,6 +150,11 @@ So what happened when I changed the activations?
 I had picked the earlier site for edits before seeing the probe results. I paired requests that differed in one respect, such as which mode the rule covered. At the colon, I copied the differences between four pairs of features from one request into the other. The words stayed the same.
 
 In a follow-up on the same requests, I traced the effect of those edits. One block later, **91 token positions away**, the change had reached all four streams of values that the model carries from block to block. This happened in all 96 exchanges at the colon. From block 20 to block 39, the median size of the change relative to the unedited state grew from **0.175% to 5.143%**. Random edits of the same initial size reached **4.732%**.
+
+[![Heat map of four streams from block 19 to block 39. Stream three shows the largest final median change for wired, reassigned and random edits.](/assets/blog/024/readerstreams.svg)](/assets/blog/024/readerstreams.svg)
+
+*Measured at the later token across 96 exchanges. Darker tiles show larger median distances from the unedited state. Compare stream three across all three edits: the random control also shows a large late increase.*
+{:.figure-caption}
 
 Some answers changed. Did they change *in the direction the evidence required*? For this test, the model had to get both original answers right and the two cases had to call for different answers. That excluded the eleven mistakes. Across 22 eligible exchanges about claims and 16 about which trial to choose, transferring the four contrasts produced **zero warranted switches**.
 
