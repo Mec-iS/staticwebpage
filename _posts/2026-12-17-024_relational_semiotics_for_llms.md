@@ -4,11 +4,11 @@ layout: blog_default
 date: 2026-12-17
 permalink: /posts/2026-12-17-024_relational_semiotics_for_llms/
 categories: [semiotics, mechanistic-interpretability, arrowspace, embeddings, memory]
-description: "Qwen4 could spot a rule that did not apply. Why did it still use that rule? A preview of my preprint on semiotics and LLM interpretability."
+description: "Qwen4 could spot a rule that did not apply. Why did it still use that rule? My preprint on semiotics and LLM interpretability is now on Zenodo."
 excerpt: "I changed one word in a rule for a kiln. Qwen4 kept both of its choices and cited the wrong rule twice. Asked separately, it could tell me exactly what was wrong. My new preprint asks how far we can trace that gap, from embedding geometry to a model's decision."
 ---
 
-<p class="post-eyebrow">Preprint preview<span class="sep">/</span>Post 024<span class="sep">/</span>17 December 2026</p>
+<p class="post-eyebrow">Preprint<span class="sep">/</span>Post 024<span class="sep">/</span>17 December 2026</p>
 
 # When does a pattern become a sign for an LLM?
 
@@ -28,7 +28,13 @@ Qwen4 chose A and B again. It cited the blue rule both times. In a separate conv
 
 That last answer is the one I wanted to investigate. **Could I discern the mismatch inside the model while it was making the original mistake, before I asked it to look for one?**
 
-My forthcoming preprint, *Relational Semiotics for Latent Spaces Interpretability*, asks a more general question. A language model represents words and their context as patterns of numbers in a *latent space*. **When can a pattern in that space function as a sign for the model?**
+A language model represents words and their context as patterns of numbers in a *latent space*. The kiln led me to a broader question: **when can a pattern in that space function as a sign for the model?**
+
+<aside class="def-box" aria-label="Preprint on Zenodo">
+  <p class="def-term">Read the preprint <span class="def-expansion">/ 18 December 2026</span></p>
+  <p><a href="https://zenodo.org/records/25366577"><strong>Relational Semiotics for Latent Spaces Interpretability</strong> — Conditions and Gaps for Computational Semiosis</a></p>
+  <p>In Part V, I ask what happens if I change the pattern inside Qwen4 but keep the words the same. Will the model change its answer? The paper and source files are free to download from Zenodo.</p>
+</aside>
 
 ## What semiotics gives us
 
@@ -164,18 +170,18 @@ Some answers changed. Did they change *in the direction the evidence required*? 
   <p>I could follow the effect of an edit through the model. Did the information that the rule no longer applied travel with it?</p>
 </aside>
 
-The next experiment I want to run is at the later position, where the probe could discern all eleven mismatches. On fresh examples, can we make the reader withhold a decision when a rule stops applying, yet leave its decision alone when an irrelevant detail changes?
+**Update, 18 December:** I ran the experiment at the later position, after block 29, on fresh examples. I copied four feature contrasts from a case where the rule did not apply into one where it did. The probe changed its classification in **24 of 44 eligible pairs**. Qwen4 kept its original definite answer in **all 44**.
 
 That is where I think semiotics can contribute to AI. An explanation of the kiln decision should tell us why changing *seven* to *eight* can leave the choice intact, while changing *amber* to *blue* should make the reader stop choosing.
 
-## The preprint is coming
+## From retrieval to decisions
 
-This enquiry builds on [my previous research into Graph Wiring, spectral search and agent memory](/research/). I started by asking how a system finds relevant evidence. Now I’m asking how that evidence shapes a decision. I’ll share *Relational Semiotics for Latent Spaces Interpretability* here, together with the Lean proofs, experimental protocols and reproducible notebooks.
+This enquiry builds on [my previous research into Graph Wiring, spectral search and agent memory](/research/). I started by asking how a system finds relevant evidence. Now I’m asking how that evidence shapes a decision.
 
 <div class="cta-card">
   <p class="cta-kicker">Follow the research</p>
   <a class="cta-mail" href="https://github.com/sponsors/Mec-iS">Sponsor my work on GitHub</a>
-  <p class="cta-sub">Support the next experiments and get research updates, or <a href="/feed.xml">subscribe by RSS</a> for the preprint announcement.</p>
+  <p class="cta-sub">Support the next experiments or <a href="/feed.xml">subscribe by RSS</a> for research updates.</p>
 </div>
 
 <div class="tag-row" aria-label="Topics">
