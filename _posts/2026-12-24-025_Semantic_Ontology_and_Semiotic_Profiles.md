@@ -146,7 +146,7 @@ Take two possible issuers and two possible codes. Each record has four possible 
 | No | Yes | Yes | No | 4 |
 | No | No | No | No | 4 |
 
-<details markdown="1">
+<details open="open" markdown="1">
 <summary>Run the sixteen comparisons in SPARQL 1.1</summary>
 
 The query supplies its own data. Each row of the result counts one combination of observations and decisions.
