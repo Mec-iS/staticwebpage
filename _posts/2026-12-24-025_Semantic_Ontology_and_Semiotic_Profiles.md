@@ -169,6 +169,19 @@ ORDER BY DESC(?sameIssuer) DESC(?sameCode)
 
 </details>
 
+The first two rows of the summary table cover **eight ordered pairs of records from the same catalogue**. Here, `A0` means a record from catalogue A with code 0. Each catalogue gives us four pairs because each of the two records can carry either code.
+
+| Record 1 | Record 2 | Human decision | Machine decision |
+|:--|:--|:--|:--|
+| A0 | A0 | Link | Link |
+| A0 | A1 | Reject | Reject |
+| A1 | A0 | Reject | Reject |
+| A1 | A1 | Link | Link |
+| B0 | B0 | Link | Link |
+| B0 | B1 | Reject | Reject |
+| B1 | B0 | Reject | Reject |
+| B1 | B1 | Link | Link |
+
 Tell me only that the next two records come from the same catalogue. **I can guarantee agreement. I cannot yet predict the decision.** Four assignments produce a link and four reject it.
 
 Now I can construct the observation that will produce a disagreement. Keep the code fixed and change the issuer. The four resulting disagreements guarantee at least four errors between us. To attribute them, consult the allocation policy. If each catalogue allocates codes independently in its own namespace, the machine has exposed four errors in my ontology. If both draw identifiers from a common namespace, I have exposed four in the machine's.
@@ -177,7 +190,7 @@ There is a second way to distinguish us. Ask which attributes constitute an iden
 
 ## <span class="sec-no" aria-hidden="true">04</span> What remains of human bias?
 
-In the first eight comparisons the two internal constructions have no observable difference at the specified interface. Calling the difference between them *human bias* would require evidence that the comparison has yet to supply.
+Across all eight comparisons involving records from the same issuing catalogue, the two ontologies are **semiotically equivalent at the specified interface**, despite their different definitions of what makes two identifiers the same. Attributing that difference to *human bias* would require further evidence.
 
 My choice of a hierarchy may reflect a linguistic convention or the history of an institution. The machine's choice may reflect the inductive bias of its encoder. We might have compressed the same relational information in different ways because the cognitive cost of maintaining a vocabulary and the computational cost of searching a graph favour different organisations.
 
