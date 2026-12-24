@@ -1,0 +1,31 @@
+# tuned.org.uk: Semiotics for LLMs
+
+> Lorenzo Moriondo studies how large language models and software agents retrieve evidence, interpret it and use it to make decisions.
+
+The research distinguishes three questions: what information a representation preserves, what a search system retrieves and what a reader uses. The papers describe the experiments and their limits. The DevLog also includes proposed experiments.
+
+## Research and evidence
+
+- [Research programme](https://www.tuned.org.uk/research/): Semiotics, agent memory, spectral methods, selected papers and the scope of formal verification.
+- [Relational Semiotics for Latent Spaces Interpretability](https://doi.org/10.5281/zenodo.25366577): Preprint on when a model can recognise a distinction and whether it affects a decision.
+- [From Embedding Geometry to Spectral Search](https://arxiv.org/abs/2606.21535): Lorenzo Moriondo and Ilias Azizi describe Graph Wiring and evaluate spectral retrieval.
+- [How to check a result](https://www.tuned.org.uk/evidence/): Benchmark methods, human annotations, data sources and sampling limits.
+
+## Software and applications
+
+- [Tools for retrieval](https://www.tuned.org.uk/software/): ArrowSpace for spectral vector search and GeneFold-VD Community for persistent agent memory.
+- [ArrowSpace source](https://github.com/tuned-org-uk/arrowspace-rs): Rust library, examples and build instructions.
+- [From issue to pull request](https://www.tuned.org.uk/workflows/): A proposed experiment on retrieving contracts, design decisions and regression tests for a software change.
+
+## Articles and book
+
+- [Semantic Ontology and Semiotic Profiles](https://www.tuned.org.uk/posts/2026-12-24-025_Semantic_Ontology_and_Semiotic_Profiles/): A criterion for comparing human and machine ontologies, with a SPARQL example.
+- [When does a pattern become a sign for an LLM?](https://www.tuned.org.uk/posts/2026-12-17-024_relational_semiotics_for_llms/): An illustrated account of experiments on rule applicability and model decisions.
+- [Human-Machine Search: Synthetic Intelligence](https://www.tuned.org.uk/book.html): Lorenzo Moriondo's book on interfaces, human agency and machine intelligence.
+- [Writing](https://www.tuned.org.uk/blog/): The DevLog archive and links to Genefold Engineering.
+
+## Optional
+
+- [About Lorenzo Moriondo](https://www.tuned.org.uk/contact.html): Research background, contact details and researcher identifiers.
+- [RSS feed](https://www.tuned.org.uk/feed.xml): Recent posts in publication order.
+- [Sitemap](https://www.tuned.org.uk/sitemap.xml): Index of public pages.
