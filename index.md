@@ -3,9 +3,9 @@ layout: default
 title: Semiotic Memory for LLMs
 description: Lorenzo Moriondo investigates how spectral search helps software agents recover the reasons behind past engineering decisions from code, tests and design notes.
 editorial: true
-featured_post: 024_relational_semiotics_for_llms
 ---
-{% assign feature = site.posts | where: "slug", page.featured_post | first %}
+{% assign latest = site.posts | first %}
+{% assign latest_title = latest.title | replace: '_', ' ' | escape %}
 <section class="opening">
   <div>
     <div class="label"><i></i> Independent research · London</div>
@@ -13,7 +13,7 @@ featured_post: 024_relational_semiotics_for_llms
     <p class="deck">Spectral methods for agentic workflows in software factories.</p>
     <p>A test records what must happen. A design note explains why. Months later, how can a software agent connect the two when a developer asks for a change?</p>
     <div class="actions">
-      {% if feature %}<a class="solid" href="{{ feature.url }}" aria-label="Featured post: {{ feature.title | escape }}">Featured post <span>→</span></a>{% endif %}
+      {% if latest %}<a class="solid" href="{{ latest.url }}" aria-label="Latest post: {{ latest_title }}">Latest post <span>→</span></a>{% endif %}
       <span class="more-links"><a href="/research/">Explore research →</a><a href="/software/">Open source ↗</a></span>
     </div>
   </div>
@@ -31,15 +31,15 @@ featured_post: 024_relational_semiotics_for_llms
     <h2 id="devlog-title">DevLog</h2>
   </div>
   <div>
-    {% if feature %}
-    <a class="entry devlog-feature" href="{{ feature.url }}">
-      <small>Featured · {{ feature.date | date: "%d %b %Y" }}</small>
-      <h3>{{ feature.title | escape }}</h3>
-      <p>{{ feature.description | escape }}</p>
+    {% if latest %}
+    <a class="entry devlog-feature" href="{{ latest.url }}">
+      <small>Latest · {{ latest.date | date: "%d %b %Y" }}</small>
+      <h3>{{ latest_title }}</h3>
+      {% if latest.description %}<p>{{ latest.description | escape }}</p>{% endif %}
       <span>Read the post →</span>
     </a>
     {% endif %}
-    {% include devlog.html limit=2 exclude=feature.url %}
+    {% include devlog.html limit=2 offset=1 %}
     <a href="/blog/#devlog">Browse all DevLog posts →</a>
   </div>
 </section>
