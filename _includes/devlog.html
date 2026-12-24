@@ -1,5 +1,5 @@
 {% assign count = include.limit | default: site.posts.size %}
-{% assign posts = site.posts | where_exp: "item", "item.url != include.exclude" %}
-{% for post in posts limit:count %}
-  <a class="entry" href="{{ post.url }}"><small>{{ post.date | date: "%d %b %Y" }}</small>{{ post.title | escape }} →</a>
+{% assign start = include.offset | default: 0 %}
+{% for post in site.posts limit:count offset:start %}
+  <a class="entry" href="{{ post.url }}"><small>{% if forloop.first and start == 0 %}Latest · {% endif %}{{ post.date | date: "%d %b %Y" }}</small>{{ post.title | replace: '_', ' ' | escape }} →</a>
 {% endfor %}
