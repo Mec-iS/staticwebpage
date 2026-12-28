@@ -14,14 +14,14 @@ editorial: true
     <p>A test records what must happen. A design note explains why. Months later, how can a software agent connect the two when a developer asks for a change?</p>
     <div class="actions">
       {% if latest %}<a class="solid" href="{{ latest.url }}" aria-label="Latest post: {{ latest_title }}">Latest post <span>→</span></a>{% endif %}
-      <span class="more-links"><a href="/research/">Explore research →</a><a href="/software/">Open source ↗</a></span>
+      <span class="more-links"><a href="/tech-tree/">Research tree →</a><a href="/research/">Explore research →</a><a href="/software/">Open source ↗</a></span>
     </div>
   </div>
   <figure class="plate">
     <svg viewBox="0 0 560 400" role="img" aria-label="Illustration of a signal on a grid. Increasing the mode adds oscillations across the surface.">
       <g id="surface"></g>
     </svg>
-    <figcaption><span>Fig. 01 &nbsp; / &nbsp; Grid eigenmode</span><label>Mode <input type="range" min="1" max="8" value="3" id="mode"><output for="mode">03</output></label></figcaption>
+    <figcaption><span>Fig. 01 &nbsp; / &nbsp; Grid eigenmode</span><button type="button" id="plate-motion" hidden>Play</button><label>Mode <input type="range" min="1" max="8" value="3" id="mode"><output for="mode">03</output></label></figcaption>
   </figure>
 </section>
 <script src="/assets/js/surface.js" defer></script>
