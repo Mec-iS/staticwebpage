@@ -1,0 +1,13 @@
+namespace plate
+
+// One cycle of a standing wave. Fold to a quarter cycle so the cosine
+// series needs no host math imports and stays accurate near zero crossings.
+@export("amplitude")
+pub fn amplitude(phase: f64) -> f64 {
+    let half = if phase > 0.5 { 1.0 - phase } else { phase }
+    let angle = if half > 0.25 { 0.5 - half } else { half }
+    let x = angle * 6.283185307179586
+    let t = x * x
+    let value = 1.0 - t * (0.5 - t * (1.0 / 24.0 - t * (1.0 / 720.0 - t * (1.0 / 40320.0 - t / 3628800.0))))
+    if half > 0.25 { -value } else { value }
+}

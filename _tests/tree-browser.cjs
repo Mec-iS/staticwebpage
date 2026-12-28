@@ -13,6 +13,32 @@ async function test(){
       if(url.hostname!=='localhost') return route.abort()
       return route.fulfill({path:path.join(process.argv[2],url.pathname)})
     })
+    await page.goto('http://localhost/index.html')
+    const motion=page.locator('#plate-motion')
+    await motion.scrollIntoViewIfNeeded()
+    const edge=page.locator('#surface path').first()
+    const still=async()=>{
+      const before=await edge.getAttribute('d')
+      await page.evaluate(()=>new Promise(resolve=>{
+        let frames=8
+        function step(){if(--frames) requestAnimationFrame(step); else resolve()}
+        requestAnimationFrame(step)
+      }))
+      assert.equal(await edge.getAttribute('d'),before)
+    }
+    const moving=async()=>page.waitForFunction(d=>document.querySelector('#surface path').getAttribute('d')!==d,
+      await edge.getAttribute('d'))
+    await moving()
+    await motion.click()
+    await still()
+    await page.locator('#mode').press('End')
+    assert.equal(await page.locator('#mode + output').innerText(),'08')
+    await motion.click()
+    await moving()
+    await page.emulateMedia({reducedMotion:'reduce'})
+    await page.waitForFunction(()=>document.querySelector('#plate-motion').textContent==='Play')
+    await still()
+    await page.emulateMedia({reducedMotion:'no-preference'})
     await page.goto('http://localhost/tech-tree/index.html')
     assert.equal(await page.locator('.guide h1').count(),1)
     for(const file of ['main','research']){

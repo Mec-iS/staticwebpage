@@ -3,5 +3,5 @@ Package {
     src: "."
     entry: "tree.trace"
     caps: []
-    ffi: Ffi { symbols: ["trace"] }
+    ffi: Ffi { symbols: ["trace", "amplitude"] }
 }

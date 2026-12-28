@@ -2,6 +2,7 @@ Build from this directory with Blood 0.0.25, Clang with wasm32 support and wasm-
 
 ```sh
 blood build tree.trace --target wasm32 --emit cdylib --release -o ../assets/tree/tree.wasm
+blood build plate.amplitude --target wasm32 --emit cdylib --release -o ../assets/js/plate.wasm
 ```
 
 Jekyll serves the compiled module. From the repository root:

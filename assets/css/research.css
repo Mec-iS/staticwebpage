@@ -88,6 +88,8 @@ main.main-content { padding: 0; }
 .plate figcaption { border-top: 1px solid var(--color-border); padding-top: .8rem; margin-top: .7rem; }
 .plate input { accent-color: var(--signal); width: 6rem; cursor: pointer; min-height: 2rem; }
 .plate output { color: var(--signal); }
+#plate-motion { font: inherit; color: var(--signal); cursor: pointer; background: none; border: 0; padding: .5rem; }
+#plate-motion:hover { text-decoration: underline; }
 .band { display: grid; grid-template-columns: 32% 1fr; padding: 3.5rem 0; border-top: 1px solid var(--color-border); }
 .band .label { margin: .6rem 0 1.25rem; color: var(--signal); }
 .band h2, .guide h2 { font-size: clamp(2rem,4vw,3rem); }

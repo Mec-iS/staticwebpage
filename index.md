@@ -21,7 +21,7 @@ editorial: true
     <svg viewBox="0 0 560 400" role="img" aria-label="Illustration of a signal on a grid. Increasing the mode adds oscillations across the surface.">
       <g id="surface"></g>
     </svg>
-    <figcaption><span>Fig. 01 &nbsp; / &nbsp; Grid eigenmode</span><label>Mode <input type="range" min="1" max="8" value="3" id="mode"><output for="mode">03</output></label></figcaption>
+    <figcaption><span>Fig. 01 &nbsp; / &nbsp; Grid eigenmode</span><button type="button" id="plate-motion" hidden>Play</button><label>Mode <input type="range" min="1" max="8" value="3" id="mode"><output for="mode">03</output></label></figcaption>
   </figure>
 </section>
 <script src="/assets/js/surface.js" defer></script>
