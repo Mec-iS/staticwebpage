@@ -1,0 +1,10 @@
+namespace tree
+
+// Return the chronological route from start within a block of up to 31 nodes.
+@export("trace")
+pub fn trace(start: u32, count: u32) -> u32 {
+    if start >= count || count > 31 { 0 } else {
+        let one: u32 = 1
+        (one << count) - (one << start)
+    }
+}

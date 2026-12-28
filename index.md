@@ -14,7 +14,7 @@ editorial: true
     <p>A test records what must happen. A design note explains why. Months later, how can a software agent connect the two when a developer asks for a change?</p>
     <div class="actions">
       {% if latest %}<a class="solid" href="{{ latest.url }}" aria-label="Latest post: {{ latest_title }}">Latest post <span>→</span></a>{% endif %}
-      <span class="more-links"><a href="/research/">Explore research →</a><a href="/software/">Open source ↗</a></span>
+      <span class="more-links"><a href="/tech-tree/">Research tree →</a><a href="/research/">Explore research →</a><a href="/software/">Open source ↗</a></span>
     </div>
   </div>
   <figure class="plate">

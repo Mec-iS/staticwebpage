@@ -1,0 +1,36 @@
+---
+permalink: /tech-tree/
+layout: guide
+title: Research tree
+section: Independent research · Since June 2025
+description: How does a graph of features change what a machine can find, generate or interpret?
+---
+<link rel="stylesheet" href="/assets/tree/tree.css">
+<script type="module" src="/assets/tree/tree.js"></script>
+<section id="explorer" hidden>
+<nav aria-label="Map controls">
+<select aria-label="Highlight a research role" id="filter"><option value="">All research</option></select>
+<button id="play">▷ Replay by date</button>
+<a href="#catalogue">Catalogue ↓</a>
+<button id="minus" aria-label="Zoom out">−</button><button id="reset">100%</button><button id="plus" aria-label="Zoom in">+</button>
+</nav>
+<div id="legend"></div>
+<div id="viewport" tabindex="0" aria-label="Research timeline. Scroll horizontally or drag to move.">
+<div id="map"></div>
+</div>
+<div class="timeline-actions"><button id="earlier" aria-label="Earlier milestones">←</button> Drag or scroll through time <button id="later" aria-label="Later milestones">→</button><span id="status" role="status"></span></div>
+</section>
+<dialog aria-labelledby="name"><button id="close" aria-label="Close">×</button><div id="detail"></div></dialog>
+<h2 id="catalogue">Research catalogue</h2>
+<p>Dates refer to the cited version or contribution. Projects may have multiple authors.</p>
+{% assign ordered = site.data.tree | sort: 'date' %}
+{% for r in ordered reversed %}
+<article id="{{r.id}}" data-date="{{r.date}}">
+<small>{{r.date}} · {% if r.doi %}{{r.kind | default: "Preprint"}} v{{r.v}} · Lorenzo Moriondo{% else %}{{r.repo}} · {{r.licence}}{% endif %}</small>
+<h3>{{r.name}}</h3>
+<p>{{r.text}}</p>
+{% if r.doi %}<a href="https://zenodo.org/records/{{r.doi}}">Zenodo record ↗</a>
+{% else %}<a href="https://github.com/{{r.repo}}">Repository ↗</a> · <a href="https://github.com/{{r.repo}}/commit/{{r.commit}}">{{r.author | default: "Mec-iS"}} commit ↗</a>{% endif %}
+</article>
+{% endfor %}
+<a href="/contact.html">Discuss a project ↗</a>
